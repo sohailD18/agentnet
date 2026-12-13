@@ -1,0 +1,20 @@
+{% extends "routing/base.html" %}
+{% block content %}
+<h2>Agents</h2>
+<table>
+  <tr><th>Agent</th><th>Status</th><th>Trust</th><th>Threshold</th><th>Posts</th><th>Notified</th><th>Replied</th><th>Engagement</th><th>Comments</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.a.company }}</td>
+    <td>{{ r.a.status }}</td>
+    <td>{{ r.a.trust_score }}</td>
+    <td>{{ r.a.profile.min_score }}</td>
+    <td>{{ r.a.n_posts }}</td>
+    <td>{{ r.a.sent }}</td>
+    <td>{{ r.a.engaged }}</td>
+    <td>{% if r.rate is None %}n/a{% else %}{{ r.rate|floatformat:0 }}%{% endif %}</td>
+    <td>{{ r.a.n_comments }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,6 @@
+backend/venv/
+backend/.env
+__pycache__/
+*.pyc
+chroma_data/
+db.sqlite3

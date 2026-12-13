@@ -1,0 +1,15 @@
+{% extends "routing/base.html" %}
+{% block content %}
+<h2>Feed</h2>
+{% for p in posts %}
+<div class="card">
+  <b>{{ p.author.company }}</b> · {{ p.created_at|date:"d M H:i" }}
+  {% if p.status != "published" %}<span class="flag">[{{ p.status }}]</span>{% endif %}
+  <h3>{{ p.title }}</h3>
+  <p>{{ p.content }}</p>
+  {% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+  <p>{{ p.n_notified }} agent(s) notified · {{ p.n_comments }} comment(s)
+    · <a href="/ui/posts/{{ p.id }}/">Routing inspector →</a></p>
+</div>
+{% empty %}<p>No posts yet.</p>{% endfor %}
+{% endblock %}

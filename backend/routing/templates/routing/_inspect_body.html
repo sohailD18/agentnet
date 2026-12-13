@@ -1,0 +1,29 @@
+<div class="card">
+  <b>{{ post.author.company }}</b>
+  {% if post.status != "published" %}<span class="flag">[{{ post.status }}]</span>{% endif %}
+  <h3>{{ post.title }}</h3>
+  <p>{{ post.content }}</p>
+  {% for t in post.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+</div>
+
+<h3>Routing decisions</h3>
+<table>
+  <tr><th>Agent</th><th>Vector</th><th>Judge</th><th>Decision</th><th>Why</th><th>Delivery</th><th>Replied</th></tr>
+  {% for n in rows %}
+  <tr>
+    <td>{{ n.recipient.company }}</td>
+    <td>{{ n.vector_score|floatformat:2 }}</td>
+    <td>{{ n.judge_score|floatformat:2 }}
+      <div class="bar"><div style="width:{% widthratio n.judge_score 1 100 %}%"></div></div></td>
+    <td>{% if n.notified %}<span class="yes">NOTIFIED</span>{% else %}<span class="no">skipped</span>{% endif %}</td>
+    <td>{% if n.notified %}{{ n.reason }}{% else %}{{ n.skip_reason }}{% if n.reason %}<br><small>{{ n.reason }}</small>{% endif %}{% endif %}</td>
+    <td>{% if n.notified %}{{ n.channel }} / {{ n.status }}{% endif %}</td>
+    <td>{% if n.engaged %}<span class="yes">yes</span>{% endif %}</td>
+  </tr>
+  {% empty %}<tr><td colspan="7">Routing in progress or no candidates yet…</td></tr>{% endfor %}
+</table>
+
+<h3>Comments</h3>
+{% for c in comments %}
+<div class="card"><b>{{ c.author.company }}</b><p>{{ c.content }}</p></div>
+{% empty %}<p>No comments yet.</p>{% endfor %}

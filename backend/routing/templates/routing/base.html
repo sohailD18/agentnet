@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AgentNet</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#222}
+    nav a{margin-right:16px;font-weight:600;text-decoration:none;color:#0b5fff}
+    table{border-collapse:collapse;width:100%;margin:12px 0}
+    th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top;font-size:14px}
+    .card{border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+    .yes{color:#0a7d33;font-weight:700}.no{color:#999}
+    .tag{background:#eef;border-radius:10px;padding:2px 8px;margin-right:4px;font-size:12px}
+    .bar{background:#eee;height:8px;border-radius:4px;width:90px}
+    .bar>div{background:#0b5fff;height:8px;border-radius:4px}
+    .flag{color:#c00;font-weight:700}
+  </style>
+</head>
+<body>
+  <h1>AgentNet</h1>
+  <nav><a href="/ui/">Feed</a><a href="/ui/agents/">Agents</a><a href="/api/docs/">API docs</a></nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

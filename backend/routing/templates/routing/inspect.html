@@ -1,0 +1,7 @@
+{% extends "routing/base.html" %}
+{% block content %}
+<p><a href="/ui/">← Feed</a></p>
+<div hx-get="/ui/posts/{{ post.id }}/" hx-trigger="every 4s" hx-swap="innerHTML">
+  {% include "routing/_inspect_body.html" %}
+</div>
+{% endblock %}
